@@ -848,24 +848,13 @@ export default function Home() {
       <GestureToast action={gestureToast} seq={gestureToastSeq} />
 
       {/* Header — Neon Marquee */}
-      <header className="shrink-0 px-3 sm:px-6 py-2 sm:py-3 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-4 gap-y-2 relative z-20">
-        <div className="flex items-center gap-3 sm:gap-4">
-          <h1
-            className="text-lg sm:text-xl tracking-[0.2em] uppercase neon-title animate-flicker"
-            style={{ fontFamily: "var(--font-audiowide)" }}
-          >
-            {mode === "gym" ? "Iron Form" : "FITVEDA"}
-          </h1>
-          <div className="h-5 w-px bg-neon-cyan/20" />
-          <span
-            className="text-[9px] tracking-[0.35em] uppercase neon-text-cyan opacity-40"
-            style={{ fontFamily: "var(--font-audiowide)" }}
-          >
-            {mode === "gym" ? "Gym Arena" : "Dance Arena"}
-          </span>
-        </div>
+      {/* The global nav already carries the FITVEDA brand; keep a heading for screen readers only. */}
+      <header className="shrink-0 px-3 sm:px-6 py-2 sm:py-3 flex flex-wrap md:grid md:grid-cols-[1fr_minmax(0,36rem)_1fr] items-center justify-between gap-x-4 gap-y-2 relative z-20">
+        <h1 className="sr-only">{mode === "gym" ? "Gym Arena" : "Dance Arena"}</h1>
+        {/* Empty left cell keeps the input centred on the page */}
+        <div className="hidden md:block" aria-hidden="true" />
 
-        <div className="order-last md:order-0 basis-full md:basis-auto md:flex-1 w-full max-w-xl mx-auto md:mx-8 flex flex-col gap-1.5">
+        <div className="order-last md:order-0 basis-full md:basis-auto w-full max-w-xl mx-auto md:mx-0 flex flex-col gap-1.5">
           <div className="flex flex-wrap gap-1 justify-center">
             <button
               onClick={() => setInputMode("url")}
@@ -912,18 +901,12 @@ export default function Home() {
           ) : null}
         </div>
 
-        {/* Right side: Settings button. On xl the invisible title keeps the centre column centred. */}
-        <div className="relative flex items-center justify-end">
-          <div className="hidden xl:flex items-center gap-4 invisible" aria-hidden="true">
-            <h1 className="text-xl tracking-[0.2em] uppercase">
-              {mode === "gym" ? "Iron Form" : "FITVEDA"}
-            </h1>
-          </div>
+        {/* Right side: Settings button */}
+        <div className="relative flex items-center justify-end ml-auto md:ml-0">
           <SettingsMenu
             open={settingsOpen}
             onToggle={() => setSettingsOpen((o) => !o)}
             onClose={() => setSettingsOpen(false)}
-            className="xl:absolute xl:right-0"
           />
         </div>
       </header>
